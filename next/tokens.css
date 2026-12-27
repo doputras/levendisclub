@@ -1,0 +1,28 @@
+/* Levendis Club: every colour on the site lives here. Neutral greys are placeholders until the palette is chosen.
+   Change a value once and all screens follow, including the printed dots. */
+:root {
+  /* dark sheets */
+  --c-ground: #070707;
+  --c-ink: #f4f4f4;
+  --c-quiet: #a6a6a6;
+  --c-line: #3b3b3b;
+
+  /* paper sheets */
+  --c-paper: #ebebeb;
+  --c-paper-ink: #0b0b0b;
+  --c-paper-quiet: #555555;
+  --c-paper-line: #b9b9b9;
+
+  /* tiles behind products */
+  --c-tile: #dedede;
+  --c-tile-night: #141414;
+  --c-tile-mid: #9d9d9d;
+
+  /* halftone: dot, sheet, and the second plate that sits slightly off register */
+  --print-dot: #f4f4f4;
+  --print-ground: #070707;
+  --print-second: #4d4d4d;
+
+  /* layer behind open panels */
+  --c-veil: rgb(0 0 0 / .62);
+}
