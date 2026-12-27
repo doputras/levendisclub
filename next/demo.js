@@ -11,7 +11,10 @@ const ready = real('rows.json').then((r) => r.json()).then((rows) => {
   return rows;
 });
 window.fetch = async (path, init) => {
-  if (path === 'api/shop') return Response.json(publicShop(await ready, clock()));
+  if (path === 'api/shop') {
+    const r = await ready, now = clock();
+    return Response.json(publicShop({ ...r, drops: r.drops.filter((d) => !d.closed_book || d.opens_at > now) }, now)); // the public copy has nothing to show of a secret drop once it is open
+  }
   if (String(path).startsWith('api/')) return Response.json({ error: path === 'api/checkout' ? 'This is a preview, so checkout stops here.' : 'This is a preview, so no email is sent.' }, { status: 503 });
   return real(path, init);
 };

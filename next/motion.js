@@ -287,7 +287,8 @@ function mount(root, opts) {
   return {
     setPaused: function (v) { paused = v; live.setPaused(v); },
     toggle: function (el) { return live.toggle(el); },
-    set: function (el, v) { live.set(el, v); }
+    set: function (el, v) { live.set(el, v); },
+    destroy: function () { live.destroy(); }
   };
 }
 export { mount };

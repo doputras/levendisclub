@@ -36,7 +36,7 @@ export function clock(el, d, now) {
   if (c.childElementCount !== 4) c.innerHTML = parts.map(([, t]) => `<span><b></b><i>${t}</i></span>`).join('');
   parts.forEach(([n], i) => { const b = c.children[i].firstChild, v = pad(n); if (b.textContent !== v) b.textContent = v; });
 }
-const swap = (print, src, then) => new Promise((ok) => { const done = () => { clearTimeout(t); then?.(); ok(); }, t = setTimeout(done, 4000); print.addEventListener('printed', done, { once: true }); print.querySelector('img').src = src; });
+const swap = (print, src, then) => new Promise((ok) => { if (print.querySelector('img').getAttribute('src') === src) { then?.(); return ok(); } const done = () => { clearTimeout(t); then?.(); ok(); }, t = setTimeout(done, 4000); print.addEventListener('printed', done, { once: true }); print.querySelector('img').src = src; });
 
 /** The next split: a sharper sneak peek arrives, and the dots divide. */
 export const split = (el, d, motion, peek = (x) => x.peek) => Promise.all(d.designs.map((x) => { const p = el.querySelector(`[data-design="${x.id}"] .print`); return swap(p, peek(x), () => motion.set(p, PRINT[d.stage])); }));
